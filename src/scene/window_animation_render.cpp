@@ -564,7 +564,7 @@ void WindowAnimation::render(render::Renderer &renderer) const
         }
     }
 
-    if (m_running && (m_type == Type::Minimize || (m_type == Type::Restore && usesGenie())))
+    if (m_running && m_type == Type::Minimize && !usesGenie())
         renderer.enableTrilinearFiltering(m_texture.get());
     if (m_snapshot && m_type == Type::Minimize && !m_presentedAt)
         readSnapshot(renderer);

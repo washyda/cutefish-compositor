@@ -676,8 +676,8 @@ bool WindowAnimation::occludesViewport(const base::Rect &viewport) const
 
 namespace {
 
-constexpr int kGenieRows = 32;
-constexpr int kGenieCols = 8;
+constexpr int kGenieRows = 24;
+constexpr int kGenieCols = 4;
 
 } // namespace
 
@@ -844,6 +844,8 @@ void WindowAnimation::drawGenie(render::Renderer &renderer, const Sample &sample
     if (m_genieTexture && m_genieTextureBounds == m_textureBounds) {
         sourceTexture = m_genieTexture.get();
         sourceCoverage = m_textureBounds;
+    } else {
+        renderer.enableTrilinearFiltering(m_texture.get());
     }
 
     const bool restoring = m_type == Type::Restore;
